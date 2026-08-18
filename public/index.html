@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVA | Next-Gen E-Commerce Experience</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Remix Icons for crisp modern icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Main Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo" id="logo-link">
+        <div class="logo-icon"><i class="ri-flashlight-fill"></i></div>
+        <span class="logo-text">NOVA<span class="logo-dot">.</span>STORE</span>
+      </a>
+
+      <!-- Live Search Bar -->
+      <div class="search-wrapper">
+        <i class="ri-search-2-line search-icon"></i>
+        <input type="text" id="search-input" placeholder="Search gadgets, audio, wearables..." autocomplete="off">
+        <button id="clear-search" class="clear-search-btn" style="display:none;" title="Clear search">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Actions -->
+      <div class="nav-actions">
+        <!-- User Profile / Auth Button -->
+        <div class="user-menu-wrapper" id="user-menu-wrapper">
+          <button id="auth-btn" class="nav-btn auth-nav-btn" title="Sign In / Register">
+            <i class="ri-user-3-line"></i>
+            <span id="user-nav-text">Sign In</span>
+          </button>
+          
+          <!-- Logged in Dropdown -->
+          <div id="user-dropdown" class="user-dropdown glass-card">
+            <div class="dropdown-header">
+              <img id="dropdown-user-avatar" src="" alt="Avatar" class="user-avatar-sm">
+              <div class="user-info">
+                <span id="dropdown-user-name" class="user-name">User</span>
+                <span id="dropdown-user-email" class="user-email">email@domain.com</span>
+              </div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <button id="my-orders-btn" class="dropdown-item">
+              <i class="ri-shopping-bag-3-line"></i>
+              <span>My Orders</span>
+            </button>
+            <button id="logout-btn" class="dropdown-item dropdown-item-danger">
+              <i class="ri-logout-box-r-line"></i>
+              <span>Log Out</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cart Trigger Button -->
+        <button id="cart-toggle-btn" class="nav-btn cart-btn" title="View Cart">
+          <div class="cart-icon-wrapper">
+            <i class="ri-shopping-cart-2-line"></i>
+            <span id="cart-badge" class="cart-badge">0</span>
+          </div>
+          <span class="cart-btn-label">Cart</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge animate-float">
+          <i class="ri-sparkling-fill"></i> New Generation 2026 Collection
+        </div>
+        <h1 class="hero-title">Experience <span class="gradient-text">Premium Tech</span> & Modern Lifestyle</h1>
+        <p class="hero-subtitle">Discover precision-engineered audio, smart wearables, and workspace gear with instant shipping and 30-day risk-free trials.</p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-primary btn-glow">
+            <span>Explore Collection</span>
+            <i class="ri-arrow-right-line"></i>
+          </a>
+          <button id="hero-deals-btn" class="btn btn-secondary glass-btn">
+            <i class="ri-fire-fill text-warning"></i>
+            <span>Trending Deals</span>
+          </button>
+        </div>
+        
+        <!-- Trust Pillars -->
+        <div class="hero-perks">
+          <div class="perk-item">
+            <i class="ri-truck-line"></i>
+            <span>Free Express Delivery over $150</span>
+          </div>
+          <div class="perk-item">
+            <i class="ri-shield-check-line"></i>
+            <span>2-Year Full Warranty</span>
+          </div>
+          <div class="perk-item">
+            <i class="ri-loop-right-line"></i>
+            <span>30 Days Free Returns</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card-glow"></div>
+        <div class="hero-feature-card glass-card animate-pulse-slow">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Featured Product" class="hero-featured-img">
+          <div class="feature-card-info">
+            <span class="card-tag">Editor's Pick</span>
+            <h3>Aura Pro Wireless ANC</h3>
+            <div class="card-meta">
+              <span class="price">$249.99 <del>$299.99</del></span>
+              <span class="rating"><i class="ri-star-fill"></i> 4.9 (142)</span>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="window.productsApp.openQuickView(1)">Quick View</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Store Section -->
+  <main id="catalog" class="main-content">
+    <div class="catalog-header">
+      <div class="catalog-title-wrapper">
+        <h2 class="section-title">Discover Our <span class="gradient-text">Catalog</span></h2>
+        <p class="section-desc" id="products-count-label">Showing premium products</p>
+      </div>
+
+      <!-- Sorting & Filtering Controls -->
+      <div class="catalog-controls">
+        <div class="sort-select-wrapper glass-card">
+          <i class="ri-arrow-up-down-line"></i>
+          <select id="sort-select" aria-label="Sort products">
+            <option value="newest">Latest Arrivals</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+            <option value="reviews">Most Popular</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Filter Chips -->
+    <div class="categories-bar-wrapper">
+      <div class="categories-bar" id="category-chips">
+        <button class="category-chip active" data-category="All">
+          <i class="ri-apps-2-line"></i> All Products
+        </button>
+        <!-- Dynamically rendered category chips -->
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid-wrapper">
+      <div id="products-grid" class="products-grid">
+        <!-- Dynamically loaded product cards -->
+      </div>
+
+      <!-- Empty / No Results State -->
+      <div id="no-products-state" class="empty-state" style="display: none;">
+        <div class="empty-icon"><i class="ri-search-eye-line"></i></div>
+        <h3>No Products Found</h3>
+        <p>We couldn't find any products matching your search or filters.</p>
+        <button id="reset-filters-btn" class="btn btn-primary">Reset Filters</button>
+      </div>
+
+      <!-- Loading State -->
+      <div id="products-loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading curated collection...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cart-drawer-overlay" class="drawer-overlay"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-labelledby="cart-title">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <i class="ri-shopping-bag-3-fill text-primary"></i>
+        <h2 id="cart-title">Shopping Cart</h2>
+        <span id="cart-items-count-badge" class="badge-pill">0 items</span>
+      </div>
+      <button id="cart-close-btn" class="close-drawer-btn" title="Close cart">
+        <i class="ri-close-large-line"></i>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress Bar -->
+    <div class="shipping-progress-box">
+      <div class="progress-labels">
+        <span id="shipping-progress-text"><i class="ri-truck-fill"></i> Add $150.00 for <strong>FREE Shipping</strong></span>
+      </div>
+      <div class="progress-track">
+        <div id="shipping-progress-fill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items Scrollable List -->
+    <div id="cart-items-container" class="cart-items-list">
+      <!-- Dynamic cart items will render here -->
+    </div>
+
+    <!-- Cart Empty State -->
+    <div id="cart-empty-view" class="cart-empty-view">
+      <div class="empty-cart-illustration">
+        <i class="ri-shopping-cart-line"></i>
+      </div>
+      <h3>Your Cart is Empty</h3>
+      <p>Looks like you haven't added anything yet. Explore our curated store and discover great deals!</p>
+      <button id="empty-cart-explore-btn" class="btn btn-primary">Start Shopping</button>
+    </div>
+
+    <!-- Cart Footer & Summary (when not empty) -->
+    <div id="cart-footer" class="cart-footer">
+      <!-- Promo Code Accordion -->
+      <div class="promo-box">
+        <div class="promo-input-group">
+          <input type="text" id="promo-input" placeholder="Promo code (try 'DISCOUNT10')" uppercase>
+          <button id="apply-promo-btn" class="btn btn-sm btn-secondary">Apply</button>
+        </div>
+        <div id="promo-applied-tag" class="promo-applied-tag" style="display:none;">
+          <span><i class="ri-discount-percent-fill"></i> Promo Applied (10% OFF)</span>
+          <button id="remove-promo-btn"><i class="ri-close-line"></i></button>
+        </div>
+      </div>
+
+      <!-- Cost Breakdown -->
+      <div class="cart-summary-table">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="summary-row" id="discount-row" style="display: none;">
+          <span class="text-success">Discount</span>
+          <span id="cart-discount" class="text-success">-$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Shipping</span>
+          <span id="cart-shipping">$15.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Tax (8%)</span>
+          <span id="cart-tax">$0.00</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span id="cart-grand-total" class="gradient-text">$0.00</span>
+        </div>
+      </div>
+
+      <!-- Checkout CTA -->
+      <button id="proceed-checkout-btn" class="btn btn-primary btn-block btn-lg btn-glow">
+        <span>Proceed to Checkout</span>
+        <i class="ri-arrow-right-line"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Details Quick View Modal -->
+  <div id="quickview-modal" class="modal-backdrop">
+    <div class="modal-container glass-card modal-lg quickview-modal-content">
+      <button id="quickview-close-btn" class="modal-close-btn"><i class="ri-close-line"></i></button>
+      <div class="quickview-body" id="quickview-body">
+        <!-- Dynamically rendered product detail layout -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout & Order Processing Modal -->
+  <div id="checkout-modal" class="modal-backdrop">
+    <div class="modal-container glass-card modal-lg checkout-modal-content">
+      <button id="checkout-close-btn" class="modal-close-btn"><i class="ri-close-line"></i></button>
+      
+      <div class="checkout-header">
+        <div class="checkout-steps">
+          <div class="step active"><span class="step-num">1</span> Shipping Details</div>
+          <div class="step-line"></div>
+          <div class="step active"><span class="step-num">2</span> Payment & Review</div>
+        </div>
+      </div>
+
+      <div class="checkout-grid">
+        <!-- Shipping & Payment Form -->
+        <form id="checkout-form" class="checkout-form">
+          <h3 class="form-section-title"><i class="ri-map-pin-line"></i> Shipping Information</h3>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cust-name">Full Name *</label>
+              <input type="text" id="cust-name" required placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label for="cust-email">Email Address *</label>
+              <input type="email" id="cust-email" required placeholder="john@example.com">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cust-phone">Phone Number</label>
+              <input type="tel" id="cust-phone" placeholder="+1 (555) 019-2834">
+            </div>
+            <div class="form-group">
+              <label for="cust-city">City / Region *</label>
+              <input type="text" id="cust-city" required placeholder="New York, NY">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-address">Street Address *</label>
+            <input type="text" id="cust-address" required placeholder="123 Innovation Blvd, Apt 4B">
+          </div>
+
+          <h3 class="form-section-title mt-4"><i class="ri-bank-card-line"></i> Payment Method</h3>
+          <div class="payment-methods-grid">
+            <label class="payment-method-card active">
+              <input type="radio" name="payment_method" value="Credit Card" checked>
+              <div class="method-info">
+                <i class="ri-bank-card-fill"></i>
+                <div>
+                  <strong>Credit / Debit Card</strong>
+                  <span>Instant & Secure Mock Checkout</span>
+                </div>
+              </div>
+            </label>
+            <label class="payment-method-card">
+              <input type="radio" name="payment_method" value="Cash on Delivery">
+              <div class="method-info">
+                <i class="ri-hand-coin-fill"></i>
+                <div>
+                  <strong>Cash on Delivery (COD)</strong>
+                  <span>Pay upon doorstep arrival</span>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <div id="credit-card-fields" class="credit-card-mock-box">
+            <div class="form-group">
+              <label>Card Number</label>
+              <div class="input-icon-wrap">
+                <i class="ri-visa-line"></i>
+                <input type="text" placeholder="4532 •••• •••• 8892" maxlength="19">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Expiry</label>
+                <input type="text" placeholder="MM/YY" maxlength="5">
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="password" placeholder="•••" maxlength="4">
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-actions">
+            <button type="submit" id="submit-order-btn" class="btn btn-primary btn-block btn-lg btn-glow">
+              <span id="order-btn-text">Confirm & Pay</span>
+              <span id="order-btn-spinner" class="spinner-sm" style="display:none;"></span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Live Order Mini Summary -->
+        <div class="checkout-summary-pane glass-card">
+          <h4>Order Summary</h4>
+          <div id="checkout-mini-items" class="checkout-mini-items">
+            <!-- Dynamic items in checkout -->
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="checkout-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row" id="checkout-discount-row" style="display:none;">
+            <span class="text-success">Discount</span>
+            <span id="checkout-discount" class="text-success">-$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="checkout-shipping">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax (8%)</span>
+            <span id="checkout-tax">$0.00</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total-row">
+            <span>Total to Pay</span>
+            <span id="checkout-grand-total" class="gradient-text">$0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Receipt / Success Modal -->
+  <div id="order-success-modal" class="modal-backdrop">
+    <div class="modal-container glass-card modal-md order-success-card">
+      <div class="success-icon-wrap animate-scale-up">
+        <i class="ri-checkbox-circle-fill"></i>
+      </div>
+      <h2>Order Confirmed!</h2>
+      <p class="success-subtitle">Thank you for your purchase. We've received your order and are preparing it for shipment.</p>
+
+      <div class="receipt-box" id="order-receipt-box">
+        <!-- Dynamic order receipt will be rendered here -->
+      </div>
+
+      <div class="receipt-actions">
+        <button id="success-done-btn" class="btn btn-primary btn-block">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authentication Modal (Sign In / Register) -->
+  <div id="auth-modal" class="modal-backdrop">
+    <div class="modal-container glass-card modal-sm auth-modal-content">
+      <button id="auth-close-btn" class="modal-close-btn"><i class="ri-close-line"></i></button>
+      
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active" data-tab="login">Sign In</button>
+        <button id="tab-register" class="auth-tab" data-tab="register">Create Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <div class="input-icon-wrap">
+            <i class="ri-mail-line"></i>
+            <input type="email" id="login-email" required placeholder="your@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-icon-wrap">
+            <i class="ri-lock-2-line"></i>
+            <input type="password" id="login-password" required placeholder="••••••••">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-glow mt-4">
+          <span>Sign In</span>
+          <i class="ri-login-box-line"></i>
+        </button>
+        <p class="auth-hint">Demo account: You can register any email or test immediately!</p>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="auth-form">
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <div class="input-icon-wrap">
+            <i class="ri-user-line"></i>
+            <input type="text" id="reg-name" required placeholder="Alex Mercer">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <div class="input-icon-wrap">
+            <i class="ri-mail-line"></i>
+            <input type="email" id="reg-email" required placeholder="alex@domain.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password (min 6 characters)</label>
+          <div class="input-icon-wrap">
+            <i class="ri-lock-2-line"></i>
+            <input type="password" id="reg-password" minlength="6" required placeholder="••••••••">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-glow mt-4">
+          <span>Create Account</span>
+          <i class="ri-user-add-line"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- My Orders Modal -->
+  <div id="orders-modal" class="modal-backdrop">
+    <div class="modal-container glass-card modal-lg orders-modal-content">
+      <button id="orders-close-btn" class="modal-close-btn"><i class="ri-close-line"></i></button>
+      
+      <div class="modal-header">
+        <h2><i class="ri-shopping-bag-3-fill text-primary"></i> My Order History</h2>
+        <p class="text-muted">Track and review all your previous purchases</p>
+      </div>
+
+      <div id="user-orders-list" class="orders-list">
+        <!-- Dynamic past orders rendered here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Section -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="logo-icon"><i class="ri-flashlight-fill"></i></div>
+        <span class="logo-text">NOVA<span class="logo-dot">.</span>STORE</span>
+        <p>Premium curated gadgets, audio gear, and lifestyle electronics built for performance and longevity.</p>
+      </div>
+      <div class="footer-links-group">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#catalog">All Products</a></li>
+          <li><a href="#catalog">New Arrivals</a></li>
+          <li><a href="#catalog">Featured Deals</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Warranty Protection</a></li>
+          <li><a href="#">Help Center & FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Security & Trust</h4>
+        <div class="trust-badges">
+          <span><i class="ri-shield-keyhole-line"></i> 256-Bit SSL Encryption</span>
+          <span><i class="ri-secure-payment-line"></i> Guaranteed Safe Checkout</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 NOVA Store. Powered by Node.js & Express. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

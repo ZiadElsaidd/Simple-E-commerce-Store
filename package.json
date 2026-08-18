@@ -1,0 +1,27 @@
+{
+  "name": "simple-ecommerce-store",
+  "version": "1.0.0",
+  "description": "A modern, interactive e-commerce store with Node.js, Express, SQLite, and vanilla frontend",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "seed": "node backend/utils/seeder.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "keywords": [
+    "ecommerce",
+    "express",
+    "sqlite",
+    "interactive-ui"
+  ],
+  "author": "Antigravity",
+  "license": "ISC"
+}
